@@ -1,0 +1,23 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block content %}
+<section class="kart">
+    <h2>Canlı Gözetim</h2>
+    <p>Tüm aktif sınavların canlı ihlallerini takip edin.</p>
+    <div class="sinav-listesi">
+        {% for s in sinavlar %}
+            <div class="sinav-kutu" data-id="{{ s.id }}">
+                <div class="baslik">{{ s.ogrenci.username }} - {{ s.baslangic_zamani }}</div>
+                <div class="icerik">Sınav ID: {{ s.id }}</div>
+                <div class="ihlal-listesi" id="ihlaller-{{ s.id }}"></div>
+            </div>
+        {% empty %}
+            <p>Henüz sınav bulunmuyor.</p>
+        {% endfor %}
+    </div>
+</section>
+<script src="{% static 'core/js/izleme.js' %}"></script>
+<script>
+    window.AKTIF_SINAVLAR = [{% for s in sinavlar %}{{ s.id }}{% if not forloop.last %}, {% endif %}{% endfor %}];
+</script>
+{% endblock %}

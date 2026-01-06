@@ -1,0 +1,9 @@
+Django>=5.0,<6.0
+channels>=4.0.0
+daphne>=4.0.0
+opencv-python
+face_recognition
+mediapipe
+ultralytics
+Pillow
+numpy

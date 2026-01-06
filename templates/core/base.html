@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Proctor</title>
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+</head>
+<body>
+    <header class="ust-bar">
+        <div class="logo">AI-Proctor</div>
+        <nav>
+            <a href="{% url 'sinav_baslat' %}">Sınav</a>
+            <a href="{% url 'canli_izleme' %}">Canlı Gözetim</a>
+            {% if user.is_authenticated %}
+            <span class="kullanici">{{ user.username }}</span>
+            <a href="{% url 'cikis' %}" class="btn-cikis">Çıkış</a>
+            {% else %}
+            <a href="{% url 'giris' %}">Giriş</a>
+            <a href="{% url 'kayit' %}">Kayıt</a>
+            {% endif %}
+        </nav>
+    </header>
+    <main class="icerik">
+        {% if messages %}
+            <div class="mesajlar">
+                {% for message in messages %}
+                <div class="mesaj {{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
