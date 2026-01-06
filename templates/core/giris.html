@@ -1,0 +1,15 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<section class="kart">
+    <h1>Giriş Yap</h1>
+    <form method="post" class="form">
+        {% csrf_token %}
+        <label for="id_username">Kullanıcı Adı</label>
+        {{ form.username }}
+        <label for="id_password">Şifre</label>
+        {{ form.password }}
+        <button type="submit" class="btn">Giriş Yap</button>
+    </form>
+    <p>Hesabınız yok mu? <a href="{% url 'kayit' %}">Kayıt olun</a></p>
+</section>
+{% endblock %}

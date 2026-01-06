@@ -1,0 +1,33 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block content %}
+<section class="grid iki-kolon">
+    <div class="kart">
+        <h2>Sınavı Başlat</h2>
+        <p>Kimlik doğrulaması için kameranızı açın ve sınavı başlatın.</p>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn" {% if sinav %}disabled{% endif %}>Sınavı Başlat</button>
+        </form>
+        {% if sinav %}
+            <div class="durum">Aktif sınav ID: {{ sinav.id }} - {{ sinav.baslangic_zamani }}</div>
+            <a class="btn uyar" href="{% url 'sinav_bitir' sinav.id %}">Sınavı Bitir</a>
+        {% endif %}
+    </div>
+    <div class="kart">
+        <h2>Kamera Önizlemesi</h2>
+        <video id="kamera" autoplay playsinline class="kamera"></video>
+        <div class="kontroller">
+            <button id="kameraAc" class="btn ikincil">Kamerayı Aç</button>
+            <button id="kameraKapat" class="btn uyar">Kamerayı Kapat</button>
+        </div>
+        <div id="anlikUyari" class="uyarilar"></div>
+    </div>
+</section>
+{% if sinav %}
+<script src="{% static 'core/js/sinav.js' %}"></script>
+<script>
+    window.SINAV_ID = {{ sinav.id }};
+</script>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<section class="kart">
+    <h2>Sınav Raporu</h2>
+    <p>{{ sinav.ogrenci.username }} - {{ sinav.baslangic_zamani }}{% if sinav.bitis_zamani %} / {{ sinav.bitis_zamani }}{% endif %}</p>
+    <div class="rapor">
+        {% if ihlaller %}
+            <ul class="liste">
+                {% for ihlal in ihlaller %}
+                    <li class="liste-oge">
+                        <strong>{{ ihlal.get_ihlal_tipi_display }}</strong> - {{ ihlal.zaman }}<br>
+                        <small>{{ ihlal.aciklama }}</small>
+                        {% if ihlal.ekran_goruntusu %}
+                            <div class="thumb"><img src="{{ ihlal.ekran_goruntusu.url }}" alt="İhlal"/></div>
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>İhlal bulunmadı. Tebrikler!</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
